@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1762876798075,
+    "username": "sarbesh_2904",
+    "password": "123456",
+    "email": "sarbeshdas66@gmail.com",
+    "joinDate": "2025-11-11T15:59:58.075Z",
+    "downloads": [
+      {
+        "userId": 1762876798075,
+        "username": "sarbesh_2904",
+        "documentId": 1762875194449,
+        "documentName": "neet",
+        "downloadDate": "2025-11-11T16:03:13.630Z"
+      },
+      {
+        "userId": 1762876798075,
+        "username": "sarbesh_2904",
+        "documentId": 1762875194449,
+        "documentName": "neet",
+        "downloadDate": "2025-11-11T16:08:57.209Z"
+      },
+      {
+        "userId": 1762876798075,
+        "username": "sarbesh_2904",
+        "documentId": 1762877409626,
+        "documentName": "new neet",
+        "downloadDate": "2025-11-11T16:10:47.895Z"
+      }
+    ]
+  },
+  {
+    "id": 1764511205990,
+    "username": "Sarbesh Das",
+    "password": "1234",
+    "email": "abc@gmail.com",
+    "joinDate": "2025-11-30T14:00:05.990Z",
+    "downloads": [
+      {
+        "userId": 1764511205990,
+        "username": "Sarbesh Das",
+        "documentId": 1762877409626,
+        "documentName": "new neet",
+        "downloadDate": "2025-11-30T14:35:01.623Z"
+      }
+    ]
+  },
+  {
+    "id": 1764518008913,
+    "username": "Aradhya",
+    "password": "1234",
+    "email": "mars@gmail.com",
+    "joinDate": "2025-11-30T15:53:28.913Z",
+    "downloads": []
+  }
+]

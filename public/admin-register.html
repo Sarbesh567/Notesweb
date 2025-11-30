@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registration - Document Manager</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .container { background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); width: 100%; max-width: 500px; }
+        h1 { text-align: center; color: #333; margin-bottom: 2rem; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; color: #555; font-weight: bold; }
+        input, select, textarea { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
+        textarea { resize: vertical; min-height: 80px; }
+        button { width: 100%; padding: 0.75rem; background: #667eea; color: white; border: none; border-radius: 5px; font-size: 1rem; cursor: pointer; margin-top: 1rem; }
+        button:hover { background: #5a6fd8; }
+        .error { color: red; text-align: center; margin-bottom: 1rem; }
+        .success { color: green; text-align: center; margin-bottom: 1rem; }
+        .login-link { text-align: center; margin-top: 1rem; }
+        .login-link a { color: #667eea; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Registration</h1>
+        
+        <div id="error" class="error"></div>
+        <div id="success" class="success"></div>
+        
+        <form method="POST" action="/admin-register">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="fullName">Full Name:</label>
+                <input type="text" id="fullName" name="fullName" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="institution">Institution/Organization:</label>
+                <input type="text" id="institution" name="institution" placeholder="e.g., Harvard University, IIT Delhi">
+            </div>
+            
+            <div class="form-group">
+                <label for="achievements">Achievements/Qualifications:</label>
+                <textarea id="achievements" name="achievements" placeholder="e.g., PhD in Chemistry, Published 15 research papers, Gold Medalist"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="documentFormat">Document Format Preference:</label>
+                <select id="documentFormat" name="documentFormat" required>
+                    <option value="typed">Typed Documents</option>
+                    <option value="handwritten">Handwritten Notes</option>
+                    <option value="mixed">Both Typed & Handwritten</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Description/Bio:</label>
+                <textarea id="description" name="description" placeholder="Brief description about yourself and your expertise"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password:</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+            </div>
+            
+            <button type="submit">Register as Admin</button>
+        </form>
+        
+        <div class="login-link">
+            Already have an account? <a href="/admin-login">Login here</a>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const error = document.getElementById('error');
+        const success = document.getElementById('success');
+        
+        if (urlParams.get('error') === '2') {
+            error.textContent = 'Passwords do not match!';
+        } else if (urlParams.get('error') === '3') {
+            error.textContent = 'Username already exists!';
+        } else if (urlParams.get('registered') === '1') {
+            success.textContent = 'Registration successful! You can now login.';
+        }
+    </script>
+</body>
+</html>

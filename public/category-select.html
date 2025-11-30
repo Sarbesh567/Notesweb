@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Category - Document Manager</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+        }
+        .header h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+        .category-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .category-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 30px 40px;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            min-width: 200px;
+        }
+        .category-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+        .category-btn i {
+            font-size: 48px;
+        }
+        .neet-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+        .neet-btn:hover {
+            box-shadow: 0 15px 30px rgba(40, 167, 69, 0.4);
+        }
+        .jee-btn {
+            background: linear-gradient(135deg, #dc3545 0%, #6f42c1 100%);
+        }
+        .jee-btn:hover {
+            box-shadow: 0 15px 30px rgba(220, 53, 69, 0.4);
+        }
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <form method="POST" action="/logout" style="position: absolute; top: 20px; right: 20px;">
+        <button type="submit" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </form>
+
+    <div class="container">
+        <div class="header">
+            <h1>Choose Your Category</h1>
+            <p>Select the type of notes you want to access</p>
+        </div>
+        
+        <div class="category-buttons">
+            <a href="/home?category=neet" class="category-btn neet-btn">
+                <i class="fas fa-microscope"></i>
+                <span>NEET Notes</span>
+                <small>Medical Entrance</small>
+            </a>
+            
+            <a href="/home?category=jee" class="category-btn jee-btn">
+                <i class="fas fa-calculator"></i>
+                <span>JEE Notes</span>
+                <small>Engineering Entrance</small>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1764515365111,
+    "sender": "Sarbesh Das",
+    "receiver": "admin",
+    "message": "hi",
+    "timestamp": "2025-11-30T15:09:25.111Z",
+    "senderType": "user",
+    "readByReceiver": false
+  },
+  {
+    "id": 1764515373927,
+    "sender": "Sarbesh Das",
+    "receiver": "PK Ghosh",
+    "message": "hii",
+    "timestamp": "2025-11-30T15:09:33.927Z",
+    "senderType": "user",
+    "readByReceiver": false
+  },
+  {
+    "id": 1764515414966,
+    "sender": "PK Ghosh",
+    "receiver": "Sarbesh Das",
+    "message": "hi",
+    "timestamp": "2025-11-30T15:10:14.966Z",
+    "senderType": "admin",
+    "readByReceiver": true
+  },
+  {
+    "id": 1764515435798,
+    "sender": "PK Ghosh",
+    "receiver": "Sarbesh Das",
+    "message": "hii",
+    "timestamp": "2025-11-30T15:10:35.798Z",
+    "senderType": "admin",
+    "readByReceiver": true
+  },
+  {
+    "id": 1764515469541,
+    "sender": "Sarbesh Das",
+    "receiver": "PK Ghosh",
+    "message": "i need help",
+    "timestamp": "2025-11-30T15:11:09.542Z",
+    "senderType": "user",
+    "readByReceiver": false
+  },
+  {
+    "id": 1764515684895,
+    "sender": "Sarbesh Das",
+    "receiver": "PK Ghosh",
+    "message": "hiii",
+    "timestamp": "2025-11-30T15:14:44.895Z",
+    "senderType": "user",
+    "readByReceiver": false
+  },
+  {
+    "id": 1764515712046,
+    "sender": "PK Ghosh",
+    "receiver": "Sarbesh Das",
+    "message": "hii",
+    "timestamp": "2025-11-30T15:15:12.046Z",
+    "senderType": "admin",
+    "readByReceiver": true
+  },
+  {
+    "id": 1764515906710,
+    "sender": "Sarbesh Das",
+    "receiver": "PK Ghosh",
+    "message": "hii",
+    "timestamp": "2025-11-30T15:18:26.710Z",
+    "senderType": "user",
+    "readByReceiver": false
+  },
+  {
+    "id": 1764515932469,
+    "sender": "PK Ghosh",
+    "receiver": "Sarbesh Das",
+    "message": "hii",
+    "timestamp": "2025-11-30T15:18:52.469Z",
+    "senderType": "admin",
+    "readByReceiver": true
+  },
+  {
+    "id": 1764517037595,
+    "sender": "Sarbesh Das",
+    "receiver": "SK",
+    "message": "hiii",
+    "timestamp": "2025-11-30T15:37:17.595Z",
+    "senderType": "user",
+    "readByReceiver": false
+  },
+  {
+    "id": 1764517803857,
+    "sender": "PK Ghosh",
+    "receiver": "Sarbesh Das",
+    "message": "hi",
+    "timestamp": "2025-11-30T15:50:03.857Z",
+    "senderType": "admin",
+    "readByReceiver": true
+  },
+  {
+    "id": 1764517833765,
+    "sender": "Sarbesh Das",
+    "receiver": "PK Ghosh",
+    "message": "hii",
+    "timestamp": "2025-11-30T15:50:33.765Z",
+    "senderType": "user",
+    "readByReceiver": false
+  },
+  {
+    "id": 1764518030987,
+    "sender": "Aradhya",
+    "receiver": "PK Ghosh",
+    "message": "1234",
+    "timestamp": "2025-11-30T15:53:50.987Z",
+    "senderType": "user",
+    "readByReceiver": false
+  },
+  {
+    "id": 1764518260398,
+    "sender": "PK Ghosh",
+    "receiver": "Aradhya",
+    "message": "hi",
+    "timestamp": "2025-11-30T15:57:40.398Z",
+    "senderType": "admin",
+    "readByReceiver": false
+  },
+  {
+    "id": 1764518284662,
+    "sender": "Aradhya",
+    "receiver": "PK Ghosh",
+    "message": "hii",
+    "timestamp": "2025-11-30T15:58:04.662Z",
+    "senderType": "user",
+    "readByReceiver": false
+  },
+  {
+    "id": 1764518946509,
+    "sender": "Aradhya",
+    "receiver": "PK Ghosh",
+    "message": "hii",
+    "timestamp": "2025-11-30T16:09:06.509Z",
+    "senderType": "user",
+    "readByReceiver": false
+  }
+]

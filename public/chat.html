@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat with Admins - Document Manager</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8f9fa; }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between;
+            align-items: center; padding: 0 20px;
+        }
+        .logo { font-size: 24px; font-weight: 600; }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a {
+            color: white; text-decoration: none; padding: 8px 16px;
+            border-radius: 20px; transition: background 0.3s;
+        }
+        .nav-links a:hover { background: rgba(255,255,255,0.2); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .chat-container {
+            display: grid; grid-template-columns: 300px 1fr; gap: 20px; height: 80vh;
+        }
+        .admin-list {
+            background: white; border-radius: 15px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .admin-item {
+            padding: 15px; border-radius: 10px; cursor: pointer; margin-bottom: 10px;
+            transition: background 0.3s; display: flex; align-items: center; gap: 10px;
+            position: relative;
+        }
+        .unread-badge {
+            position: absolute; top: 5px; right: 5px; background: #dc3545;
+            color: white; border-radius: 50%; width: 20px; height: 20px;
+            display: flex; align-items: center; justify-content: center; font-size: 12px;
+            font-weight: bold;
+        }
+        .admin-item:hover { background: #f8f9fa; }
+        .admin-item.active { background: #667eea; color: white; }
+        .admin-avatar {
+            width: 40px; height: 40px; border-radius: 50%; background: #667eea;
+            color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;
+        }
+        .chat-area {
+            background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            display: flex; flex-direction: column;
+        }
+        .chat-header {
+            padding: 20px; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 10px;
+        }
+        .chat-messages {
+            flex: 1; padding: 20px; overflow-y: auto; max-height: 500px;
+        }
+        .message {
+            margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px;
+        }
+        .message.own { flex-direction: row-reverse; }
+        .message-content {
+            max-width: 70%; padding: 12px 16px; border-radius: 18px; word-wrap: break-word;
+        }
+        .message.own .message-content { background: #667eea; color: white; }
+        .message:not(.own) .message-content { background: #f1f3f4; color: #333; }
+        .message-time { font-size: 12px; color: #666; margin-top: 5px; }
+        .chat-input {
+            padding: 20px; border-top: 1px solid #eee; display: flex; gap: 10px;
+        }
+        .chat-input input {
+            flex: 1; padding: 12px 16px; border: 1px solid #ddd; border-radius: 25px;
+            outline: none; font-size: 14px;
+        }
+        .send-btn {
+            background: #667eea; color: white; border: none; padding: 12px 20px;
+            border-radius: 25px; cursor: pointer; transition: background 0.3s;
+        }
+        .send-btn:hover { background: #5a6fd8; }
+        .no-chat { text-align: center; padding: 50px; color: #666; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><i class="fas fa-comments"></i> Chat with Admins</div>
+            <div class="nav-links">
+                <a href="/home"><i class="fas fa-home"></i> Documents</a>
+                <a href="/admin-list"><i class="fas fa-users"></i> Admins</a>
+                <a href="/profile"><i class="fas fa-user"></i> Profile</a>
+                <form method="POST" action="/logout" style="display: inline;">
+                    <button type="submit" style="background: none; border: none; color: white; cursor: pointer; padding: 8px 16px; border-radius: 20px;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="chat-container">
+            <div class="admin-list">
+                <h3 style="margin-bottom: 20px; color: #333;">Available Admins</h3>
+                <div id="adminsList"></div>
+            </div>
+            
+            <div class="chat-area">
+                <div class="chat-header" id="chatHeader">
+                    <div class="no-chat">Select an admin to start chatting</div>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="no-chat">
+                        <i class="fas fa-comments" style="font-size: 48px; margin-bottom: 15px; color: #ddd;"></i>
+                        <h3>Start a Conversation</h3>
+                        <p>Select an admin from the left to begin chatting and get personalized guidance</p>
+                    </div>
+                </div>
+                <div class="chat-input" id="chatInput" style="display: none;">
+                    <input type="text" id="messageInput" placeholder="Type your message...">
+                    <button class="send-btn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        let currentAdmin = null;
+        let currentUser = null;
+        let unreadCounts = {};
+
+        // Load admins and user info
+        async function loadAdmins() {
+            const response = await fetch('/api/admins');
+            const admins = await response.json();
+            
+            const userResponse = await fetch('/api/user-profile');
+            currentUser = await userResponse.json();
+            
+            // Load unread counts
+            await loadUnreadCounts();
+            
+            const adminsList = document.getElementById('adminsList');
+            adminsList.innerHTML = admins.map(admin => {
+                const unreadCount = unreadCounts[admin.username] || 0;
+                const unreadBadge = unreadCount > 0 ? `<div class="unread-badge">${unreadCount}</div>` : '';
+                
+                return `
+                    <div class="admin-item" onclick="selectAdmin('${admin.username}', '${admin.fullName}')">
+                        <div class="admin-avatar">${admin.fullName.charAt(0)}</div>
+                        <div>
+                            <div style="font-weight: 600;">${admin.fullName}</div>
+                            <div style="font-size: 12px; color: #666;">${admin.institution}</div>
+                        </div>
+                        ${unreadBadge}
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        async function loadUnreadCounts() {
+            const response = await fetch('/api/unread-counts');
+            unreadCounts = await response.json();
+        }
+
+        function selectAdmin(username, fullName) {
+            currentAdmin = username;
+            
+            // Update UI
+            document.querySelectorAll('.admin-item').forEach(item => item.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            // Remove unread badge for this admin
+            const unreadBadge = event.currentTarget.querySelector('.unread-badge');
+            if (unreadBadge) {
+                unreadBadge.remove();
+            }
+            unreadCounts[username] = 0;
+            
+            document.getElementById('chatHeader').innerHTML = `
+                <div class="admin-avatar">${fullName.charAt(0)}</div>
+                <div>
+                    <div style="font-weight: 600;">${fullName}</div>
+                    <div style="font-size: 12px; color: #666;">Admin</div>
+                </div>
+            `;
+            
+            document.getElementById('chatInput').style.display = 'flex';
+            
+            // Join chat room
+            socket.emit('join-chat', { user: currentUser.username, admin: username });
+            
+            // Load chat history
+            loadChatHistory();
+        }
+
+        async function loadChatHistory() {
+            const response = await fetch(`/api/chat-history?admin=${currentAdmin}`);
+            const messages = await response.json();
+            
+            const messagesContainer = document.getElementById('chatMessages');
+            messagesContainer.innerHTML = messages.map(msg => `
+                <div class="message ${msg.senderType === 'user' ? 'own' : ''}">
+                    <div class="message-content">
+                        ${msg.message}
+                        <div class="message-time">${new Date(msg.timestamp).toLocaleTimeString()}</div>
+                    </div>
+                </div>
+            `).join('');
+            
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message && currentAdmin) {
+                socket.emit('send-message', {
+                    from: currentUser.username,
+                    to: currentAdmin,
+                    message: message,
+                    fromType: 'user'
+                });
+                
+                input.value = '';
+            }
+        }
+
+        // Socket events
+        socket.on('new-message', (data) => {
+            if ((data.from === currentAdmin && data.to === currentUser.username) || 
+                (data.from === currentUser.username && data.to === currentAdmin)) {
+                
+                const messagesContainer = document.getElementById('chatMessages');
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${data.fromType === 'user' ? 'own' : ''}`;
+                messageDiv.innerHTML = `
+                    <div class="message-content">
+                        ${data.message}
+                        <div class="message-time">${new Date().toLocaleTimeString()}</div>
+                    </div>
+                `;
+                
+                messagesContainer.appendChild(messageDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            } else if (data.fromType === 'admin' && data.to === currentUser.username) {
+                // Update unread count for admin who sent message
+                updateUnreadBadge(data.from);
+            }
+        });
+        
+        function updateUnreadBadge(adminUsername) {
+            unreadCounts[adminUsername] = (unreadCounts[adminUsername] || 0) + 1;
+            
+            // Find the admin item and update badge
+            const adminItems = document.querySelectorAll('.admin-item');
+            adminItems.forEach(item => {
+                const adminName = item.onclick.toString().match(/'([^']+)'/)[1];
+                if (adminName === adminUsername) {
+                    let badge = item.querySelector('.unread-badge');
+                    if (!badge) {
+                        badge = document.createElement('div');
+                        badge.className = 'unread-badge';
+                        item.appendChild(badge);
+                    }
+                    badge.textContent = unreadCounts[adminUsername];
+                }
+            });
+        }
+
+        // Enter key to send message
+        document.getElementById('messageInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        loadAdmins();
+        
+        // Refresh unread counts every 30 seconds
+        setInterval(async () => {
+            if (!currentAdmin) { // Only refresh when not in active chat
+                await loadUnreadCounts();
+                loadAdmins();
+            }
+        }, 30000);
+    </script>
+</body>
+</html>

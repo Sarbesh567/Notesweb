@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Document Manager</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo { font-size: 24px; font-weight: 600; }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.3s;
+        }
+        .nav-links a:hover { background: rgba(255,255,255,0.2); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+        .header { text-align: center; margin-bottom: 40px; }
+        .header h1 { color: #333; font-size: 36px; margin-bottom: 10px; }
+        .header p { color: #666; font-size: 18px; }
+        .search-container { 
+            position: relative; 
+            max-width: 600px; 
+            margin: 30px auto;
+        }
+        .search-box { 
+            width: 100%; 
+            padding: 15px 50px 15px 20px; 
+            border: 2px solid #e1e5e9; 
+            border-radius: 25px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        .search-box:focus { outline: none; border-color: #667eea; }
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+        .documents-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); 
+            gap: 25px; 
+            margin-top: 30px;
+        }
+        .document { 
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .document:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .document h3 { 
+            color: #333; 
+            font-size: 20px; 
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .document-info { 
+            color: #666; 
+            font-size: 14px; 
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .document-stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #888;
+        }
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .download-btn { 
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white; 
+            padding: 12px 24px; 
+            text-decoration: none; 
+            border-radius: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: transform 0.2s;
+        }
+        .download-btn:hover { transform: translateY(-2px); }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        .empty-state i { font-size: 64px; margin-bottom: 20px; color: #ddd; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-file-alt"></i> Document Manager
+            </div>
+            <div class="nav-links">
+                <a href="/admin-list"><i class="fas fa-users"></i> Our Admins</a>
+                <a href="/chat"><i class="fas fa-comments"></i> Chat</a>
+                <a href="/profile"><i class="fas fa-user"></i> Profile</a>
+                <form method="POST" action="/logout" style="display: inline;">
+                    <button type="submit" style="background: none; border: none; color: white; cursor: pointer; padding: 8px 16px; border-radius: 20px; transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='none'">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="header">
+            <h1 id="pageTitle">Document Library</h1>
+            <p id="pageSubtitle">Browse and download documents</p>
+            <div style="margin-top: 20px;">
+                <a href="/category-select" style="background: #667eea; color: white; padding: 10px 20px; text-decoration: none; border-radius: 20px; margin-right: 10px;">
+                    <i class="fas fa-exchange-alt"></i> Change Category
+                </a>
+                <span id="currentCategory" style="background: #28a745; color: white; padding: 10px 20px; border-radius: 20px; font-weight: 600;"></span>
+            </div>
+        </div>
+        
+        <div class="search-container">
+            <input type="text" id="searchBox" class="search-box" placeholder="Search documents by name...">
+            <i class="fas fa-search search-icon"></i>
+        </div>
+        
+        <div id="documents" class="documents-grid"></div>
+    </div>
+
+    <script>
+        let allDocuments = [];
+        let currentCategory = new URLSearchParams(window.location.search).get('category') || 'all';
+
+        // Update page title based on category
+        if (currentCategory === 'neet') {
+            document.getElementById('pageTitle').textContent = 'NEET Notes Library';
+            document.getElementById('pageSubtitle').textContent = 'Medical entrance exam preparation materials';
+            document.getElementById('currentCategory').textContent = 'NEET Category';
+            document.getElementById('currentCategory').style.background = '#28a745';
+        } else if (currentCategory === 'jee') {
+            document.getElementById('pageTitle').textContent = 'JEE Notes Library';
+            document.getElementById('pageSubtitle').textContent = 'Engineering entrance exam preparation materials';
+            document.getElementById('currentCategory').textContent = 'JEE Category';
+            document.getElementById('currentCategory').style.background = '#dc3545';
+        } else {
+            document.getElementById('currentCategory').textContent = 'All Categories';
+        }
+
+        async function loadDocuments() {
+            const url = currentCategory === 'all' ? '/documents' : `/documents?category=${currentCategory}`;
+            const response = await fetch(url);
+            allDocuments = await response.json();
+            displayDocuments(allDocuments);
+        }
+
+        function displayDocuments(docs) {
+            const container = document.getElementById('documents');
+            if (docs.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-folder-open"></i>
+                        <h3>No documents found</h3>
+                        <p>Try adjusting your search terms</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = docs.map(doc => `
+                <div class="document">
+                    <h3>
+                        <i class="fas fa-file-${getFileIcon(doc.originalName)}"></i>
+                        ${doc.displayName}
+                    </h3>
+                    <div class="document-info">
+                        <strong>File:</strong> ${doc.originalName}<br>
+                        <strong>Uploaded:</strong> ${new Date(doc.uploadDate).toLocaleDateString()}<br>
+                        <strong>By:</strong> ${doc.uploadedBy || 'Admin'}
+                    </div>
+                    <div class="document-stats">
+                        <div class="stat">
+                            <i class="fas fa-download"></i>
+                            ${doc.downloads || 0} downloads
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-hdd"></i>
+                            ${formatSize(doc.size)}
+                        </div>
+                    </div>
+                    <a href="/download/${doc.id}" class="download-btn">
+                        <i class="fas fa-download"></i> Download
+                    </a>
+                </div>
+            `).join('');
+        }
+        
+        function getFileIcon(filename) {
+            const ext = filename.split('.').pop().toLowerCase();
+            switch(ext) {
+                case 'pdf': return 'pdf';
+                case 'doc': case 'docx': return 'word';
+                case 'xls': case 'xlsx': return 'excel';
+                case 'ppt': case 'pptx': return 'powerpoint';
+                case 'jpg': case 'jpeg': case 'png': case 'gif': return 'image';
+                case 'mp4': case 'avi': case 'mov': return 'video';
+                case 'mp3': case 'wav': return 'audio';
+                case 'zip': case 'rar': return 'archive';
+                default: return 'alt';
+            }
+        }
+
+        function formatSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        document.getElementById('searchBox').addEventListener('input', async (e) => {
+            const query = e.target.value;
+            if (query.length > 0) {
+                const response = await fetch(`/search?q=${encodeURIComponent(query)}`);
+                const results = await response.json();
+                displayDocuments(results);
+            } else {
+                displayDocuments(allDocuments);
+            }
+        });
+
+        loadDocuments();
+    </script>
+</body>
+</html>

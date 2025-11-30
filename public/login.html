@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Document Manager</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+        }
+        .login-container {
+            background: white; border-radius: 20px; padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); max-width: 500px; width: 100%;
+        }
+        .logo {
+            text-align: center; margin-bottom: 40px;
+        }
+        .logo h1 {
+            color: #333; font-size: 32px; margin-bottom: 10px;
+        }
+        .logo p {
+            color: #666; font-size: 16px;
+        }
+        .login-options {
+            display: grid; gap: 20px;
+        }
+        .login-option {
+            padding: 25px; border: 2px solid #f0f0f0; border-radius: 15px;
+            text-decoration: none; color: #333; transition: all 0.3s;
+            display: flex; align-items: center; gap: 20px;
+        }
+        .login-option:hover {
+            border-color: #667eea; transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.1);
+        }
+        .option-icon {
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; color: white;
+        }
+        .user-icon { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .admin-icon { background: linear-gradient(135deg, #dc3545 0%, #6f42c1 100%); }
+        .option-content h3 {
+            font-size: 20px; margin-bottom: 5px;
+        }
+        .option-content p {
+            color: #666; font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <h1><i class="fas fa-file-alt"></i> Document Manager</h1>
+            <p>Choose your login type to continue</p>
+        </div>
+        
+        <div class="login-options">
+            <a href="/user-login" class="login-option">
+                <div class="option-icon user-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="option-content">
+                    <h3>Student Login</h3>
+                    <p>Access documents, chat with admins, and download resources</p>
+                </div>
+            </a>
+            
+            <a href="/admin-login" class="login-option">
+                <div class="option-icon admin-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="option-content">
+                    <h3>Admin Login</h3>
+                    <p>Upload documents, manage content, and help students</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
